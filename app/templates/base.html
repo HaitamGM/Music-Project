@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BeatMatch Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/custom.css') }}">
+</head>
+<body class="bg-slate-900 text-white min-h-screen font-sans">
+    <nav class="glass sticky top-0 z-50 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="/" class="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-600">BeatMatch.AI</a>
+            <div class="space-x-8 text-sm font-semibold">
+                <a href="/" class="hover:text-green-400 transition">Global Trends</a>
+                <a href="/recommendations" class="hover:text-green-400 transition">Recommendations</a>
+                <a href="/stats" class="hover:text-green-400 transition">User Stats</a>
+            </div>
+        </div>
+    </nav>
+    <div class="max-w-7xl mx-auto px-6 py-10">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

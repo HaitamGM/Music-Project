@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="text-center mb-12">
+    <h1 class="text-4xl font-bold mb-2">Global Trends 🌍</h1>
+    <p class="text-slate-400">Top listened genres across all users.</p>
+</div>
+
+<div class="glass p-8 rounded-3xl max-w-4xl mx-auto">
+    <canvas id="genreChart"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const ctx = document.getElementById('genreChart');
+
+    // We use | tojson here. It converts the Python list into a valid JavaScript Array.
+    // Example: ['Pop', 'Rock'] instead of just 'Pop', 'Rock'
+    const genreLabels = {{ labels | tojson }};
+    const genreValues = {{ values | tojson }};
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: genreLabels,
+            datasets: [{
+                label: 'Listening Time (min)',
+                data: genreValues,
+                backgroundColor: 'rgba(52, 211, 153, 0.6)', // Tailwind Green-400 with opacity
+                borderColor: 'rgba(52, 211, 153, 1)',
+                borderWidth: 1,
+                borderRadius: 5
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: { 
+                    beginAtZero: true,
+                    grid: { color: 'rgba(255,255,255,0.1)' },
+                    ticks: { color: '#94a3b8' } // Slate-400 text color
+                },
+                x: { 
+                    grid: { display: false },
+                    ticks: { color: '#94a3b8' }
+                }
+            },
+            plugins: { legend: { display: false } }
+        }
+    });
+</script>
+{% endblock %}

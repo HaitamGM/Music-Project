@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-3xl mx-auto">
+    <h1 class="text-4xl font-bold mb-10 text-center">Smart Recommendations 🤖</h1>
+    <div class="glass p-6 rounded-2xl mb-12 flex justify-center">
+        <form method="POST" class="flex gap-4 w-full max-w-md">
+            <select name="user" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-4 py-3 outline-none">
+                {% for u in users %}
+                <option value="{{ u }}" {% if u == user %}selected{% endif %}>{{ u }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="bg-green-500 hover:bg-green-600 text-black font-bold py-3 px-8 rounded-lg">Analyze</button>
+        </form>
+    </div>
+    {% if user %}
+    <div class="glass p-8 rounded-3xl border border-green-500/30">
+        <h2 class="text-2xl font-bold mb-4">Favorite Genre: <span class="text-green-400">{{ genre }}</span></h2>
+        <div class="space-y-3">
+            {% for song in recs %}
+            <div class="flex items-center justify-between p-4 bg-slate-800/50 rounded-xl">
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 rounded-full bg-slate-700 flex items-center justify-center text-green-500 font-bold">{{ loop.index }}</div>
+                    <div>
+                        <div class="font-bold text-white">{{ song.track_name }}</div>
+                        <div class="text-sm text-slate-400">{{ song.artists }}</div>
+                    </div>
+                </div>
+                <span class="text-xs font-mono text-slate-500 border border-slate-600 px-2 py-1 rounded">Pop: {{ song.popularity }}</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
